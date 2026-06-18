@@ -1,0 +1,7 @@
+<svg width="768" height="1024" viewBox="0 0 768 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="03 - Tablet (Medium)">
+<rect width="768" height="1024" fill="white"/>
+<rect id="Max containter with" x="24" width="720" height="1024" fill="#FF0000" fill-opacity="0.02"/>
+<path id="Grid" fill-rule="evenodd" clip-rule="evenodd" d="M129 0H39V1024H129V0ZM159 0H249V1024H159V0ZM369 0H279V1024H369V0ZM399 0H489V1024H399V0ZM609 0H519V1024H609V0ZM729 0H639V1024H729V0Z" fill="#FF0000" fill-opacity="0.1"/>
+</g>
+</svg>
