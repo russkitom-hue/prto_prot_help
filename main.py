@@ -2,7 +2,7 @@ import sys
 import os
 import json
 from PySide6.QtWidgets import (
-    QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
+    QApplication, QMainWindow, QWidget, QGridLayout, QVBoxLayout, QHBoxLayout,
     QLabel, QLineEdit, QPushButton, QGroupBox, QRadioButton, QButtonGroup,
     QScrollArea, QMessageBox
 )
@@ -26,16 +26,19 @@ class MainWindow(QMainWindow):
 
         container = QWidget()
         scroll.setWidget(container)
-        main_layout = QVBoxLayout(container)
-        main_layout.setContentsMargins(16, 16, 16, 16)
-        main_layout.setSpacing(16)
+        # Set background color for the whole form
+        container.setStyleSheet("background-color: #6C757D;")
+        # Use a grid layout with 6 columns to align elements per layout.svg
+        grid = QGridLayout(container)
+        grid.setContentsMargins(16, 16, 16, 16)
+        grid.setSpacing(16)
 
         # Баннер
         banner = QLabel("Помощник с протоколом")
         banner.setAlignment(Qt.AlignmentFlag.AlignCenter)
         banner.setStyleSheet("""
             QLabel {
-                background-color: #1976D2;
+                background-color: #7B61FF;
                 color: white;
                 font-size: 20px;
                 font-weight: bold;
@@ -43,7 +46,8 @@ class MainWindow(QMainWindow):
                 border-radius: 12px;
             }
         """)
-        main_layout.addWidget(banner)
+        # Banner spans all 6 columns
+        grid.addWidget(banner, 0, 0, 1, 6)
 
         # Блоки 1-4
         self.block1 = self.create_conditions_block(
@@ -51,20 +55,24 @@ class MainWindow(QMainWindow):
             ["Температура", "Давление", "Влажность"],
             [4, 4, 4], [4, 5, 4]
         )
-        main_layout.addWidget(self.block1)
+        # Place block1 in left half (columns 0-2)
+        grid.addWidget(self.block1, 1, 0, 1, 3)
 
         self.block2 = self.create_conditions_block(
             "Условия внутри помещения",
             ["Температура", "Давление", "Влажность"],
             [4, 4, 4], [4, 5, 4]
         )
-        main_layout.addWidget(self.block2)
+        # Place block2 in right half (columns 3-5)
+        grid.addWidget(self.block2, 1, 3, 1, 3)
 
         self.block3 = self.create_point_block()
-        main_layout.addWidget(self.block3)
+        # Span full width
+        grid.addWidget(self.block3, 2, 0, 1, 6)
 
         self.block4 = self.create_measure_block()
-        main_layout.addWidget(self.block4)
+        # Span full width
+        grid.addWidget(self.block4, 3, 0, 1, 6)
 
         # Загрузка сохранённых данных
         self.load_from_json()
@@ -207,7 +215,7 @@ class MainWindow(QMainWindow):
         self.desc_btn = QPushButton("Сформировать описание точки")
         self.desc_btn.setStyleSheet("""
             QPushButton {
-                background-color: #1976D2;
+                background-color: #7B61FF;
                 color: white;
                 border: none;
                 border-radius: 6px;
@@ -215,7 +223,7 @@ class MainWindow(QMainWindow):
                 font-weight: bold;
             }
             QPushButton:hover {
-                background-color: #1565C0;
+                background-color: #6A52E0;
             }
         """)
         self.desc_btn.clicked.connect(self.generate_description)
@@ -270,7 +278,7 @@ class MainWindow(QMainWindow):
         calc_btn.setFont(QFont("Segoe UI Emoji", 14))
         calc_btn.setStyleSheet("""
             QPushButton {
-                background-color: #E64A19;
+                background-color: #7B61FF;
                 color: white;
                 border: none;
                 border-radius: 6px;
@@ -278,7 +286,7 @@ class MainWindow(QMainWindow):
                 font-weight: bold;
             }
             QPushButton:hover {
-                background-color: #D84315;
+                background-color: #6A52E0;
             }
         """)
         calc_btn.clicked.connect(self.calculate)
